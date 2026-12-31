@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, My Bubblegum ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap');
+:root{--pink:#f6a9c7;--rose:#d96f9c;--ink:#75445b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 15% 15%,#fff 0 2px,transparent 3px),radial-gradient(circle at 85% 25%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#ffeaf2,#f8eaff 55%,#fff4f8);background-size:170px 170px,210px 210px,auto;overflow-x:hidden}
+.wrap{width:min(760px,92%);margin:0 auto;padding:62px 0 48px;text-align:center}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:600 11px Arial,sans-serif;color:#bd7293}
+h1{margin:18px 0 10px;font-size:clamp(42px,9vw,76px);line-height:1.04;color:var(--rose);font-weight:normal}
+.year{font-size:clamp(64px,14vw,112px);line-height:1;color:#e995b5;text-shadow:0 5px 0 #fff}
+.subtitle{margin:18px auto 34px;font-size:clamp(17px,3.8vw,21px);line-height:1.6;max-width:540px}
+.heart{font-size:40px;color:#e77ca5;animation:beat 1.35s infinite;display:inline-block;margin:10px 0 22px}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.paper{margin:0 auto 22px;padding:clamp(24px,5vw,42px);background:rgba(255,255,255,.68);border:1px solid rgba(231,153,184,.35);border-radius:26px;box-shadow:0 18px 55px rgba(184,112,148,.12);text-align:left;line-height:1.85;font-size:17px}
+.paper h2{text-align:center;font-weight:normal;font-size:27px;color:#d4779e;margin:0 0 20px}
+.poem{text-align:center;white-space:pre-line;line-height:1.95;font-size:17px}
+.signoff{text-align:center;margin:28px 0 0;font-size:19px;color:#d4779e}
+.tiny{margin-top:28px;font:11px Arial,sans-serif;letter-spacing:.16em;color:#bd8ba2;text-transform:uppercase}
+.sparkle{position:fixed;pointer-events:none;opacity:.65;color:#e8a0bd;animation:float 9s linear infinite}
+@keyframes float{from{transform:translateY(105vh) rotate(0);opacity:0}15%{opacity:.7}to{transform:translateY(-10vh) rotate(300deg);opacity:0}}
+@media(max-width:480px){.wrap{padding-top:45px}.paper{border-radius:20px}.paper p{font-size:16px}}
+
+body{padding-bottom:150px}
+h1,.paper h2,.signoff{font-family:'Dancing Script',Georgia,cursive}
+h1{font-size:clamp(52px,12vw,92px);text-shadow:0 3px 0 #fff}
+.year{font-weight:bold;letter-spacing:.04em;background:linear-gradient(120deg,#e77ca5,#b79bda,#f29fbe);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 10px #d96f9c40)}
+.paper{position:relative;background:linear-gradient(160deg,#fffffff0,#fff3f8d9);border:2px solid #fff;outline:1px dashed #efb3ca;outline-offset:-11px;box-shadow:0 22px 60px #b8709430;margin-bottom:34px}
+.paper::before{content:'🎀';position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:30px}
+.paper h2{font-size:34px}.signoff{font-size:28px}
+.player{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(390px,94vw);padding:12px 16px;border-radius:26px;background:#fffafcee;backdrop-filter:blur(14px);border:1px solid #f4cfde;box-shadow:0 14px 36px #a8567d38;font:13px Arial,sans-serif}
+.row{display:flex;align-items:center;gap:10px}.row+.row{margin-top:10px}
+.player button{border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ee8fb2,#b79bda);box-shadow:0 4px 10px #c16a9040;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.player button:active{transform:scale(.92)}.player button:focus-visible,#volume:focus-visible{outline:2px solid #a94f78;outline-offset:3px}
+#musicBtn{flex:1;border-radius:99px;padding:11px;font-weight:bold}
+.step{width:36px;height:36px;flex:none;border-radius:50%;font-size:21px}
+#volOut{width:40px;text-align:right;font-weight:bold;color:#b0507a}
+#volume{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:10px;border-radius:99px;background:linear-gradient(90deg,#e987a8,#b79bda) 0/var(--v,5%) 100% no-repeat,#f7dfe9;cursor:pointer}
+#volume::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid #e77ca5;box-shadow:0 2px 8px #8f426455}
+#volume::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:6px solid #e77ca5}
+</style>
+</head>
+<body>
+<audio id="music" src="music1.mp3" preload="auto"></audio>
+<div class="player" role="group" aria-label="Music player">
+<div class="row"><button id="musicBtn">♫ Play our song</button></div>
+<div class="row"><button class="step" data-d="-1" aria-label="Volume down">−</button><input id="volume" type="range" min="0" max="100" value="5" aria-label="Volume"><button class="step" data-d="1" aria-label="Volume up">+</button><output id="volOut">5%</output></div></div>
+<main class="wrap">
+<div class="eyebrow">a little something for my favourite girl</div>
+<h1>Happy New Year,</h1>
+<div class="year">2027</div>
+<div class="heart">♥</div>
+<p class="subtitle">Another year begins, and somehow, I still get to love you. That makes this year special already.</p>
+<section class="paper">
+<h2>To my Bubblegum ♡</h2>
+<p>Happy New Year, my love.</p>
+<p>Here we are, stepping into 2027 together. I hope this year is gentle with you. I hope it brings you more reasons to laugh that loud laugh of yours, more little moments that make your eyes light up, and so many days where you feel loved, appreciated, and happy.</p>
+<p>Thank you for being you, for being my favourite person, and for making even the ordinary parts of life feel a little sweeter. No matter what this year brings, I want you to know that I'm still right here, loving you, cheering for you, and feeling ridiculously lucky that I get to call you mine.</p>
+<p>I hope 2027 is kind to us, brings us closer to the day we finally get to be in the same place, and gives us a thousand new reasons to smile. I love you, sweetheart. Here's to another year of us. ♡</p>
+</section>
+<section class="paper">
+<h2>A little poem for you</h2>
+<div class="poem">A brand-new year, a sky of blue,
+And every wish I make is you.
+More silly laughs, more dreams come true,
+More little moments shared with you.
+
+May happy days find you each day,
+And worries slowly drift away.
+May life be soft, may love stay near,
+And fill your heart throughout the year.
+
+And if the months go rushing by,
+I'll still adore you, don't ask why.
+Through every season, old and new,
+My favourite part will still be you.
+
+So here's to us, my sweetest view,
+To 2027, and loving you. ♡</div>
+<div class="signoff">Forever your Toad ♡</div>
+</section>
+<div class="tiny">new year · same us · endless love</div>
+</main>
+<script>
+const symbols=['♡','✧','♥'];
+for(let i=0;i<16;i++){const s=document.createElement('span');s.className='sparkle';s.textContent=symbols[i%symbols.length];s.style.left=(Math.random()*100)+'vw';s.style.animationDelay=(Math.random()*9)+'s';s.style.animationDuration=(7+Math.random()*7)+'s';s.style.fontSize=(12+Math.random()*13)+'px';document.body.appendChild(s)}
+
+const audio=document.getElementById('music'),btn=document.getElementById('musicBtn'),vol=document.getElementById('volume'),START=15;
+function setVolume(v){v=Math.max(0,Math.min(100,Math.round(v)));vol.value=v;vol.style.setProperty('--v',v+'%');audio.volume=v/100;document.getElementById('volOut').textContent=v+'%'}
+vol.addEventListener('input',()=>setVolume(vol.value));
+document.querySelectorAll('.step').forEach(b=>{let wait,rep;const go=()=>setVolume(+vol.value+ +b.dataset.d),end=()=>{clearTimeout(wait);clearInterval(rep)};
+b.addEventListener('pointerdown',()=>{end();go();wait=setTimeout(()=>rep=setInterval(go,80),400)});
+['pointerup','pointerleave','pointercancel','blur'].forEach(n=>b.addEventListener(n,end));
+b.addEventListener('click',e=>{if(e.detail===0)go()});b.addEventListener('contextmenu',e=>e.preventDefault())});
+audio.currentTime=START;audio.addEventListener('loadedmetadata',()=>{if(audio.currentTime<START)audio.currentTime=START});
+audio.addEventListener('ended',()=>{audio.currentTime=START;audio.play()});
+audio.addEventListener('play',()=>btn.textContent='❚❚ Pause our song');audio.addEventListener('pause',()=>btn.textContent='♫ Play our song');
+btn.addEventListener('click',()=>{if(audio.paused)audio.play().catch(()=>btn.textContent='Couldn’t play the song');else audio.pause()});
+setVolume(5);
+</script>
+</body>
+</html>
